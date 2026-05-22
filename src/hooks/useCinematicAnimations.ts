@@ -72,7 +72,7 @@ export function useKineticText(
     const tl = gsap.timeline({ delay });
 
     // Direction offsets
-    const getOffset = (i: number, total: number) => {
+    const getOffset = () => {
       const amount = 80;
       switch (direction) {
         case 'up': return { y: amount, x: 0 };
@@ -95,7 +95,7 @@ export function useKineticText(
       const mid = Math.floor(chars.length / 2);
       chars.forEach((char, i) => {
         const dist = Math.abs(i - mid);
-        const offset = getOffset(i, allChars.length);
+        const offset = getOffset();
         tl.to(char, {
           opacity: 1,
           y: offset.y,
@@ -109,7 +109,7 @@ export function useKineticText(
     } else if (mode === 'cascade') {
       // Cascade - like falling letters
       allChars.forEach((char, i) => {
-        const offset = getOffset(i, allChars.length);
+        const offset = getOffset();
         tl.to(char, {
           opacity: 1,
           y: offset.y + 100,
@@ -127,7 +127,7 @@ export function useKineticText(
       const shuffled = indices.sort(() => Math.random() - 0.5);
       shuffled.forEach((originalIdx, i) => {
         const char = chars[originalIdx];
-        const offset = getOffset(originalIdx, chars.length);
+        const offset = getOffset();
         tl.to(char, {
           opacity: 1,
           y: offset.y,
@@ -141,7 +141,7 @@ export function useKineticText(
     } else {
       // Sequential (default)
       allChars.forEach((char, i) => {
-        const offset = getOffset(i, allChars.length);
+        const offset = getOffset();
         tl.to(char, {
           opacity: 1,
           y: offset.y,
@@ -287,6 +287,6 @@ export function useGlitchEffect(elementRef: React.RefObject<HTMLElement>) {
       .to(el, { x: 0, duration: 0.05, onComplete: () => { el.textContent = originalText; } })
       .to(el, { scale: 1.05, duration: 0.1, yoyo: true, repeat: 1 });
 
-    return () => tl.kill();
+    return () => { tl.kill(); };
   }, []);
 }

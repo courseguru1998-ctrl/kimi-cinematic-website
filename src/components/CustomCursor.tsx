@@ -13,10 +13,8 @@ export default function CustomCursor() {
   const trailRefs = useRef<HTMLDivElement[]>([]);
   const pos = useRef({ x: 0, y: 0 });
   const vel = useRef({ x: 0, y: 0 });
-  const lastPos = useRef({ x: 0, y: 0 });
   const trailHistory = useRef<TrailDot[]>([]);
   const isHovering = useRef(false);
-  const cursorState = useRef<'default' | 'hover' | 'click' | 'drag'>('default');
 
   const TRAIL_COUNT = 6;
 

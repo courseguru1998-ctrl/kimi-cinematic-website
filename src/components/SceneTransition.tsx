@@ -43,8 +43,9 @@ export default function SceneTransition({
 
       case 'wipe': {
         const getClipPath = (isOut: boolean) => {
-          const inset = isOut ? '0 0 0 0' : direction === 'left' ? '0 100% 0 0' : '0 0 0 100%';
-          return `inset(0 ${isOut ? '100%' : '0%'} 0 0)`;
+          const start = isOut ? '0 0 0 0' : direction === 'left' ? '0 100% 0 0' : '0 0 0 100%';
+          const end = isOut ? '0 100% 0 0' : '0 0 0 0';
+          return isOut ? end : start;
         };
         gsap.set(overlay, { clipPath: getClipPath(false), opacity: 1 });
         gsap.to(overlay, {
